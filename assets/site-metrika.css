@@ -1,0 +1,7 @@
+.metrika-consent{position:fixed;inset:auto 1rem 1rem;z-index:1000;max-width:33rem;margin-inline:auto;padding:1rem;background:#fff;color:#161d2a;border:1px solid #9299a4;border-radius:.65rem;box-shadow:0 .25rem 1.5rem #0002}
+.metrika-consent p{margin:0 0 .65rem}
+.metrika-consent a{color:#154481;text-decoration:underline}
+.metrika-consent button,.metrika-settings{font:inherit;color:#161d2a;background:#fff;border:1px solid #9299a4;border-radius:.35rem;padding:.45rem .7rem;cursor:pointer}
+.metrika-settings{display:block;margin:.75rem auto}
+.metrika-details{max-width:60rem;margin:2rem auto;padding-inline:1rem}
+.metrika-consent[hidden],.metrika-settings[hidden]{display:none}
