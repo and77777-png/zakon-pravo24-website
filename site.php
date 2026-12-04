@@ -81,7 +81,19 @@ try {
     if ($html === false) {
         throw new RuntimeException('Не удалось прочитать страницу.');
     }
-    echo $production ? str_replace('<meta name="robots" content="noindex,nofollow">', '', $html) : $html;
+    if ($production) {
+        $html = str_replace('<meta name="robots" content="noindex,nofollow">', '', $html);
+        $analytics = __DIR__ . '/analytics/site-metrika.php';
+        if (is_readable($analytics)) {
+            try {
+                require_once $analytics;
+                $html = withSiteMetrika($html, $page);
+            } catch (Throwable) {
+                error_log('Analytics unavailable; serving the page without analytics.');
+            }
+        }
+    }
+    echo $html;
 } catch (Throwable) {
     http_response_code(503);
     exit('Сайт временно недоступен.');
